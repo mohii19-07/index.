@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jaanu 💛</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #fff176;
+    overflow:hidden;
+    height:100vh;
+}
+.floating{
+    position:absolute;
+    pointer-events:none;
+    font-size:20px;
+    animation:floatAnim linear infinite;
+}
+@keyframes floatAnim{
+    0% {transform: translateY(0) rotate(0deg); opacity:0.8;}
+    50% {transform: translateY(-30px) rotate(15deg); opacity:1;}
+    100% {transform: translateY(0) rotate(0deg); opacity:0.8;}
+}
+.container{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100%;
+}
+.text-box{
+    background:#ffd6e8;
+    border-radius:16px;
+    padding:20px;
+    max-width:90%;
+    margin:10px 0;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    font-weight:600;
+}
+.heading-big{
+    font-size:36px;
+    font-weight:900;
+    margin-bottom:12px;
+}
+.heading-small{
+    font-size:20px;
+    font-weight:700;
+}
+.button{
+    padding:12px 24px;
+    font-size:18px;
+    font-weight:700;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    margin:12px 8px;
+    transition:transform 0.2s;
+}
+.button:active{ transform:scale(0.97); }
+.button-green{background:#4caf50;color:#fff;}
+.button-red{background:#f44336;color:#fff;}
+.button-yellow{background:#ffb300;color:#fff;}
+.labelFloat{
+    position:absolute;
+    font-weight:800;
+    color:#ff8c00;
+    font-size:16px;
+    opacity:0.7;
+    pointer-events:none;
+    animation:labelMove 6s ease-in-out infinite;
+}
+@keyframes labelMove{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-60px);}
+    100%{transform:translateY(0px);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="text-box" id="box1">
+        <div class="heading-big" id="line1"></div>
+        <div class="heading-small" id="line2"></div>
+    </div>
+    <button class="button button-yellow" id="btn1" style="display:none">SUNNA CHAHOGE!??</button>
+    <div class="text-box" id="box2" style="display:none"></div>
+    <div id="btn-container" style="margin-top:12px;"></div>
+    <div class="text-box" id="box3" style="display:none"></div>
+</div>
+<script>
+const symbols = ["❤️","🌼"];
+for(let i=0;i<25;i++){
+    const el=document.createElement('div');
+    el.className='floating';
+    el.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*96+'%';
+    el.style.top=Math.random()*96+'%';
+    el.style.animationDuration=(3+Math.random()*5)+'s';
+    el.style.fontSize=(16+Math.random()*18)+'px';
+    document.body.appendChild(el);
+}
+function typeText(element, text, speed=60, callback){
+    element.innerHTML='';
+    let i=0;
+    function typing(){
+        if(i<text.length){
+            element.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        } else {
+            if(callback) callback();
+        }
+    }
+    typing();
+}
+const line1Text="HELLO JAANU!! 🫶";
+const line2Text="FROM VERYY LONG TIME I WANTED TO TELL YOU SOMETHINGGG!!";
+typeText(document.getElementById('line1'),line1Text,80,()=>{
+    typeText(document.getElementById('line2'),line2Text,50,()=>{
+        document.getElementById('btn1').style.display='inline-block';
+    });
+});
+document.getElementById('btn1').addEventListener('click',()=>{
+    document.getElementById('btn1').style.display='none';
+    const lines=[
+        "I HAVE VERYYYY MUCHH FEELINGS FOR YOUU DEAR!!",
+        "AND WHEN YOU ASK ME <b>KYY ZALA</b> MY GENIUNE ANSWER IS ALWAYS <b>TUJHYA VAR PREMM!🫶💗</b>",
+        "I WANT YOU TO BE MYY <b>GARBA PARTNER</b> 😅!!",
+        "I LOVE YOUUU BABYYY 💗",
+        "WILL YOU BE MY <b>PARTNER 💗🫶</b> SO I COULD MENTION YOUR ON NAAM TERA SONG",
+        "I GENUINELY LOVEE YOUU DEARR"
+    ];
+    document.getElementById('box2').style.display='block';
+    typeLinesTyping(document.getElementById('box2'),lines,()=>{
+        const container=document.getElementById('btn-container');
+        container.innerHTML='';
+        const yes=document.createElement('button');
+        yes.className='button button-green';
+        yes.innerText='YES';
+        yes.onclick=scene4;
+        const no=document.createElement('button');
+        no.className='button button-red';
+        no.innerText='NO';
+        no.onclick=()=>alert("Try YES 😅");
+        container.appendChild(yes);
+        container.appendChild(no);
+    });
+});
+function typeLinesTyping(container, lines, callback){
+    let i=0;
+    function nextLine(){
+        if(i>=lines.length){ if(callback) setTimeout(callback,3000); return; }
+        const div=document.createElement('div');
+        container.appendChild(div);
+        typeText(div,lines[i],50,()=>{
+            i++;
+            nextLine();
+        });
+    }
+    nextLine();
+}
+function scene4(){
+    document.getElementById('btn-container').innerHTML='';
+    document.getElementById('box2').style.display='none';
+    const box3=document.getElementById('box3');
+    box3.style.display='block';
+    const duration=3000;
+    const start=Date.now();
+    const interval=setInterval(()=>{
+        for(let i=0;i<6;i++){
+            const d=document.createElement('div');
+            d.className='floating';
+            d.style.fontSize='20px';
+            d.innerText='💛';
+            d.style.left=(Math.random()*90)+'%';
+            d.style.top=(Math.random()*80+10)+'%';
+            document.body.appendChild(d);
+            d.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-200px)',opacity:0}],{duration:1000});
+            setTimeout(()=>d.remove(),1100);
+        }
+        if(Date.now()-start>duration) clearInterval(interval);
+    },200);
+    const finalLines=[
+        "<b>THANKUUU TANIII BABYYY , LOVEEE YOUU FOREVERRR ♾️</b>",
+        "YOU ARE OFFICIALLY MOHIT'S GF, SARTHAK KO SOFT LAUNCH SE DAARANE KE LIYE FIELDING SET KAR DI 😅"
+    ];
+    typeLinesTyping(box3,finalLines);
+    const labels=["OFFICIAL JAANU!!","BABDII","BACCHU"];
+    for(let i=0;i<labels.length;i++){
+        const l=document.createElement('div');
+        l.className='labelFloat';
+        l.innerText=labels[i];
+        l.style.left=(10+Math.random()*80)+'%';
+        l.style.top=(10+Math.random()*80)+'%';
+        document.body.appendChild(l);
+    }
+}
+</script>
+</body>
+</html>
